@@ -50,12 +50,14 @@ main{position:relative;isolation:isolate}
 #uc{position:absolute;left:0;top:0;width:7px;height:7px;margin:-4px;border-radius:50%;background:var(--pembe);z-index:-1;pointer-events:none;opacity:0}
 
 /* açılış */
-.acilis{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--pad) clamp(28px,5vh,56px)}
+.acilis{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto;column-gap:24px;padding:clamp(80px,14vh,150px) var(--pad) clamp(28px,5vh,56px)}
 .cicek{position:absolute;inset:0;overflow:hidden;z-index:-1}
 .cicek video{position:absolute;left:50%;top:44%;height:118%;width:auto;max-width:none;aspect-ratio:9/16;transform:translate(-50%,-50%);object-fit:cover;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 50% 50%,#000 55%,transparent 100%)}
-.kurum{position:absolute;left:var(--pad);top:clamp(92px,14vh,150px);color:var(--soluk);font-size:15px;line-height:1.75}
+.acilis h1,.acilis .alti{grid-column:1/-1}
+.kurum,.kanji{align-self:start;margin-bottom:28px}
+.kurum{color:var(--soluk);font-size:15px;line-height:1.75}
 .kanji span{display:block}
-.kanji{position:absolute;right:var(--pad);top:clamp(92px,14vh,150px);writing-mode:vertical-rl;font:400 min(5.4vw,10.5svh)/1 var(--serif);letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px var(--soluk);transition:color .9s,letter-spacing 1.2s var(--cik)}
+.kanji{writing-mode:vertical-rl;font:400 min(5.4vw,10.5svh)/1 var(--serif);letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px var(--soluk);transition:color .9s,letter-spacing 1.2s var(--cik)}
 .kanji:hover{color:var(--kemik);letter-spacing:.24em}
 .kanji small{font:350 15px/1 Albert,sans-serif;letter-spacing:.06em;color:var(--soluk);-webkit-text-stroke:0;display:block;margin:0 .9em 0 0;padding-top:.3em}
 h1{display:flex;justify-content:space-between;--h:min(15.4vw,40svh);cursor:default}
@@ -192,10 +194,10 @@ dialog img{position:absolute;inset:20px;width:calc(100% - 40px);height:calc(100%
 @media(max-width:820px){
  nav{justify-content:space-between;font-size:14px;gap:8px;padding-inline:20px}nav .ad{display:none}
  #lamba i{width:190px;height:190px;left:-95px;top:-95px}
- h1{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;row-gap:4.5vw;--h:min(31vw,21svh)}
+ h1{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;row-gap:4.5vw;--h:min(29vw,42svh)}
  .cicek video{top:43%;height:88%}
- .kurum{top:74px;font-size:14px;line-height:1.55;max-width:66%;color:var(--kemik)}.kanji{top:78px;font-size:32px}
- h1{--h:min(30vw,19svh)!important}
+ .acilis{padding-top:72px}.kurum{font-size:14px;line-height:1.55;color:var(--kemik)}.kanji{font-size:30px}
+ .cicek video{opacity:.8}
  .alti{flex-direction:column;align-items:flex-start}
  .metin,.kaynak{grid-template-columns:minmax(0,1fr)}
  .metin header{position:static;justify-self:start;writing-mode:horizontal-tb;display:block;margin-bottom:56px}.metin header .alt{padding:0;margin-top:12px}.metin h2{letter-spacing:-.02em}

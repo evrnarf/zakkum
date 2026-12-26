@@ -160,7 +160,7 @@ const kaydir = () => {
 const don = ms => {
   const t = ms / 1000;
   if (sonY !== scrollY) { sonY = scrollY; kaydir(); if (fare && lamba.className) boy(altinda(document.elementFromPoint(L.hx, L.hy))); }
-  if (!fare && ms - L.dokunus > 900) { const r = acilis.getBoundingClientRect(); if (!sakin && r.bottom > innerHeight * .55) { L.hx = innerWidth * (.5 + .3 * Math.sin(t * .5)); L.hy = innerHeight * (.36 + .15 * Math.sin(t * .83)); boy('buyuk'); } else boy(''); }
+  if (!fare && ms - L.dokunus > 900) { const r = acilis.getBoundingClientRect(); if (!sakin && r.bottom > innerHeight * .55) { L.hx = innerWidth * (.5 + .3 * Math.sin(t * .5)); const b = $('h1').getBoundingClientRect(); L.hy = b.top + b.height * (.66 + .2 * Math.sin(t * .83)); boy('buyuk'); } else boy(''); }
   L.x += (L.hx - L.x) * (sakin ? 1 : .16); L.y += (L.hy - L.y) * (sakin ? 1 : .16); lamba.style.transform = `translate3d(${L.x}px,${L.y}px,0)`;
   olcumler.forEach(o => o.gor && olcumCiz(o, sakin ? 0 : t)); if (altGor) tozCiz(sakin ? 0 : t);
   requestAnimationFrame(don);
