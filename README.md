@@ -6,21 +6,21 @@ Kurulum veya derleme gerektirmeyen düz HTML, CSS ve JavaScript.
 
 ## Yerelde açma
 
-`site/index.html` dosyasını tarayıcıda açın.
+`index.html` dosyasını tarayıcıda açın.
 
 ## Yayınlama
 
-- **Netlify, sürükle bırak:** `site/` klasörünü Netlify'ın Deploys sayfasına bırakın.
-- **Netlify, GitHub'dan:** depoyu bağlayın. Yayın klasörü `netlify.toml` içinde tanımlı.
+- **GitHub Pages:** `main` dalına her yüklemede kendiliğinden güncellenir: https://evrnarf.github.io/zakkum/
+- **Netlify:** depoyu bağlayın; yayın klasörü `netlify.toml` içinde tanımlı.
 
 ## Dosyalar
 
 | Dosya | İçerik |
 |---|---|
-| `site/index.html` | Bütün metinler ve sayfa yapısı |
-| `site/stil.css` | Görünüm; renkler dosyanın başındaki `:root` içinde |
-| `site/akis.js` | Röntgen lambası, gövde çizgisi, filmler, titreşimler, kapanış |
-| `site/cicek.js` | Kapanıştaki çiçeğin parçacıkları (filmin 6.6 sn karesinden) |
-| `site/media`, `site/img` | Filmler ve kareler |
+| `index.html` | Bütün metinler ve sayfa yapısı |
+| `stil.css` | Görünüm; renkler dosyanın başındaki `:root` içinde |
+| `akis.js` | Röntgen lambası, gövde çizgisi, filmler, titreşimler, kapanış |
+| `cicek.js` | Kapanıştaki çiçeğin parçacıkları (filmin 6.6 sn karesinden) |
+| `media`, `img` | Filmler ve kareler |
 
 Yazı tipleri: Old Standard TT, Albert Sans, Zen Old Mincho (SIL Open Font License).
