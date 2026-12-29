@@ -1,6 +1,6 @@
 # ZAKKUM
 
-*Hafızanın Çöküşü ve Yeniden Varoluşu* adlı dijital görsel ve ses çalışmasının sergi sitesi. DION, 2025–2026.
+*Hafızanın Çöküşü ve Yeniden Varoluşu* adlı dijital görsel ve ses çalışmasının sergi sitesi. Çağla İç, 2025–2026.
 
 Kurulum veya derleme gerektirmeyen düz HTML, CSS ve JavaScript.
 

@@ -146,6 +146,17 @@ const tozCiz = t => {
     x.globalAlpha = (.25 + q[2] * .75) * (1 - d * .25); const s = q[2] > .75 ? 1.7 : 1.05; x.fillRect(X, Y, s, s); }
 };
 
+/* ---------- Odada yürüyüş ---------- */
+const yuru = $('.yuruyus'), odalar = $$('li', yuru).map(li => ({ li, img: $('img', li), yazi: $('span', li) }));
+const yuruyusCiz = vh => {
+  const r = yuru.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return;
+  const f = kis(-r.top / (r.height - vh)) * (odalar.length - 1);
+  odalar.forEach(({ li, img, yazi }, i) => { const u = f - i, o = 1 - yumusak((Math.abs(u) - .28) / .44);
+    li.style.opacity = o; li.style.visibility = o > .01 ? 'visible' : 'hidden'; li.style.zIndex = Math.abs(u) <= .5 ? 1 : 0;
+    yazi.style.opacity = kis((.46 - Math.abs(u)) / .12); // iki alt yazı hiç üst üste gelmez
+    img.style.transform = `scale(${1.03 + u * .06})`; img.style.objectPosition = `${50 + u * 45}% 50%`; });
+};
+
 /* ---------- Tek akış döngüsü ---------- */
 let sonY = -1, tipY = 0;
 const kaydir = () => {
@@ -155,6 +166,7 @@ const kaydir = () => {
   uc.style.opacity = q && !sakin ? 1 : 0; if (q) uc.style.transform = `translate(${q[1]}px,${tipY}px)`;
   yapraklar.forEach(([y, c]) => c.classList.toggle('ac', tipY > y + 20));
   kelimeler.forEach(([p, ks]) => { const r = p.getBoundingClientRect(), o = sakin ? 1 : kis((vh * .86 - r.top) / (r.height + vh * .22)), n = Math.ceil(o * ks.length); ks.forEach((s, i) => s.classList.toggle('y', i < n)); });
+  if (!sakin) yuruyusCiz(vh);
   if (!sakin) { const r = pencere.getBoundingClientRect(), o = kis((vh - r.top) / (vh + r.height)); serit.style.transform = `translateX(${-(serit.offsetWidth - innerWidth) * o}px)`; }
 };
 const don = ms => {
@@ -179,6 +191,7 @@ let no = 0, tur = 'dikey';
 const goster = () => { const p = plakalar[no]; resim.src = `img/HAFIZA_${tur}_${p.dataset.an}sn.jpg`; const y = `${p.dataset.an.replace('_', '.')} sn · ${$('em', p).textContent}${tur === 'oda' ? ' · oda' : ''}`; resim.alt = y; yazi.textContent = y; cevir.textContent = tur === 'oda' ? 'Dikey' : 'Oda'; };
 const git = a => { no = (no + a + plakalar.length) % plakalar.length; goster(); };
 plakalar.forEach((p, i) => p.addEventListener('click', e => { no = i; tur = e.target.classList.contains('od') || e.detail === 0 && innerWidth > 820 ? 'oda' : 'dikey'; goster(); kutu.showModal(); }));
+odalar.forEach(({ li }, i) => $('button', li).addEventListener('click', () => { no = i; tur = 'oda'; goster(); kutu.showModal(); }));
 $('.geri', kutu).onclick = () => git(-1); $('.ileri', kutu).onclick = () => git(1); $('.kapat', kutu).onclick = () => kutu.close();
 cevir.onclick = () => { tur = tur === 'oda' ? 'dikey' : 'oda'; goster(); };
 kutu.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') git(-1); if (e.key === 'ArrowRight') git(1); });
